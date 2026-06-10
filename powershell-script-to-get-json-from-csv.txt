@@ -1,0 +1,77 @@
+# 1. Set paths
+$csvPath  = "D:\books\pakstudiesinput.csv"
+$jsonPath = "D:\books\pakstudies.json"
+
+if (-not (Test-Path $csvPath)) {
+    Write-Host "Error: Could not find the file at $csvPath" -ForegroundColor Red
+    exit
+}
+
+Write-Host "Processing and forcing a clean nested array layout..." -ForegroundColor Cyan
+
+# 2. Map all 7 columns (C0 to C6)
+$tempHeaders = @("C0", "C1", "C2", "C3", "C4", "C5", "C6")
+$outputList = [System.Collections.Generic.List[Object]]::new()
+
+Import-Csv -Path $csvPath -Header $tempHeaders | Where-Object {
+    $qText = $_.C1
+    
+    # Filter out empty entries, titles, headers, and ads
+    $qText -notlike $null -and 
+    $qText.Trim() -ne "" -and
+    $qText -notmatch "Question" -and
+    $qText -notmatch "Pak Studies" -and
+    $qText -notmatch "Important MCQs" -and
+    $qText -notmatch "testpoint" -and
+    $qText -notmatch "http" -and
+    $qText -notmatch "www\." -and
+    $qText -notmatch "\.com" -and
+    $qText -notmatch "download"
+} | ForEach-Object {
+    # Inline helper to clean whitespace and strip option prefixes (e.g., "A. ", "B. ")
+    $cleanOpt = {
+        param($val)
+        if ($val -eq $null) { return "" }
+        $s = ($val.Trim() -replace "[\r\n]+", " " -replace "\s+", " ")
+        return ($s -replace '^[A-D](\.|\)|:)?\s*', '')
+    }
+
+    # Extract clean option strings
+    $optA = & $cleanOpt $_.C2
+    $optB = & $cleanOpt $_.C3
+    $optC = & $cleanOpt $_.C4
+    $optD = & $cleanOpt $_.C5
+
+    # Match the Answer letter ("A", "B", "C", "D") to its actual value
+    $ansLetter = ($_.C6 -replace "[\r\n\s]+", "").ToUpper()
+    $actualAnswer = switch ($ansLetter) {
+        "A" { $optA }
+        "B" { $optB }
+        "C" { $optC }
+        "D" { $optD }
+        Default { $_.C6.Trim() }
+    }
+
+    # Clean the question text
+    $question = ($_.C1.Trim() -replace "[\r\n]+", " " -replace "\s+", " ")
+
+    # Create a standard string array for this row
+    [string[]]$rowValues = @(
+        $_.C0.Trim(),  # Q#
+        $question,     # Question
+        $optA,         # Cleaned Option A
+        $optB,         # Cleaned Option B
+        $optC,         # Cleaned Option C
+        $optD,         # Cleaned Option D
+        $actualAnswer  # Mapped Answer Text
+    )
+    
+    $outputList.Add($rowValues)
+}
+
+# 3. Export to JSON (Using @() prevents PowerShell from wrapping rows in "value"/"Count")
+$jsonData = ConvertTo-Json -InputObject @($outputList) -Depth 3
+Out-File -InputObject $jsonData -FilePath $jsonPath -Encoding utf8
+
+Write-Host "Success! Clean headerless JSON saved to: $jsonPath" -ForegroundColor Green
+Write-Host "Total processed questions saved: $($outputList.Count)" -ForegroundColor Yellow
