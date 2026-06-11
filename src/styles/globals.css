@@ -297,16 +297,11 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
-.tabs-container {
+.tabs-wrap {
   display: flex;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  align-items: stretch;
+  overflow: hidden;
   padding-left: 52px;
-}
-
-.tabs-container::-webkit-scrollbar {
-  display: none;
 }
 
 .tab {
@@ -349,13 +344,29 @@ body {
   background: var(--surface-hover);
 }
 
-.tab.active {
-  color: var(--primary);
-  border-bottom-color: var(--primary);
+.tab--active {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 14px 22px;
+  font-size: 14px;
   font-weight: 600;
-  position: sticky;
-  left: 0;
-  z-index: 2;
+  color: var(--primary);
+  border-bottom: 2px solid var(--primary);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.tabs-scroll {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tabs-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 /* ── Main content ── */
