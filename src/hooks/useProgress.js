@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { getProgress, saveProgress, getAllProgress } from '../utils/storage';
-import { getDefaultProgress, resetWrongList, endSession, startSession } from '../utils/questionSelector';
+import { getDefaultProgress, resetWrongList, endSession } from '../utils/questionSelector';
 
 function migrateProgress(p) {
   if (!p) return getDefaultProgress();
@@ -40,8 +40,7 @@ export function useProgress(subjectId) {
     if (!subjectId) { setLoading(false); return; }
     setLoading(true);
     getProgress(subjectId).then(p => {
-      const prog = migrateProgress(p);
-      setProgress(startSession(prog));
+      setProgress(migrateProgress(p));
       setLoading(false);
     });
     prevSubjectRef.current = subjectId;

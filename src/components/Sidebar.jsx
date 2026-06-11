@@ -78,17 +78,6 @@ export default function Sidebar({
               <span className="stat-row-val stat-row-val--red">{stats.sessionWrong}</span>
               <span className="stat-row-sub">w</span>
             </div>
-
-            {stats.lastDate && (
-              <div className="stat-row">
-                <span className="stat-row-lbl">Last</span>
-                <span className="stat-row-val stat-row-val--green">{stats.lastCorrect}</span>
-                <span className="stat-row-sub">r</span>
-                <span className="stat-row-val stat-row-val--red">{stats.lastWrong}</span>
-                <span className="stat-row-sub">w</span>
-                {stats.lastSessionTime && <span className="stat-row-sub">{stats.lastSessionTime}</span>}
-              </div>
-            )}
           </div>
         )}
 
