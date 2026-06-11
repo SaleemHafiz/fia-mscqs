@@ -2638,7 +2638,7 @@
   ],
   [
     "306",
-    "Change the voice of the following sentences, \"Do you know my father?\"",
+    "Change the voice of the following sentences, \"Do you know my father\"",
     "Is my father known to you?",
     "Did you know my father?",
     "Does my father known to you?",
@@ -3287,7 +3287,7 @@
   [
     "385",
     "Choose the exclamation mark in the following.",
-    "?",
+    "",
     ".",
     ":",
     "!",
@@ -4349,11 +4349,11 @@
   [
     "507",
     "Did they not write?",
-    "?? .A ?? ??",
-    "?? .B ?? ??",
-    "?? .C ?? ??",
-    "?? ? ?? ?? ?? ?? .D ?? ??",
-    "?? ? ?? ?? ?? ?? .D ?? ??"
+    ".A",
+    ".B",
+    ".C",
+    ".D",
+    ".D"
   ],
   [
     "508",
@@ -9688,7 +9688,7 @@
     "PASSAGE: Once upon a time there was cap seller who used to go to other towns to sell caps. One day he was going to a town.",
     "Check-in details",
     "",
-    "?? ?? ?? ??",
+    "",
     "",
     "Check-in details"
   ],
@@ -9994,7 +9994,7 @@
     "Read the complete paragraph and solve questions. There is a small hill in Takht Bhai.",
     "Read Read the complete paragraph and solve questions with details",
     "",
-    "?? ?? ?? ??",
+    "",
     "",
     "Read Read the complete paragraph and solve questions with details"
   ],
@@ -13691,11 +13691,11 @@
   [
     "1590",
     "The idiom \"By hook or by crook\" means what?",
-    "?? .A",
-    "?? ?? .B",
-    "?? ? .C ?? ??",
-    "?? ?? .D",
-    "?? ? .C ?? ??"
+    ".A",
+    ".B",
+    ".C",
+    ".D",
+    ".C"
   ],
   [
     "1591",
@@ -16634,11 +16634,11 @@
   [
     "1933",
     "We had been looking for a month.",
-    "?? ?? .A ? ??",
-    "?? ?? .B ? ??",
-    "?? ?? .C ? ?? ? ??",
-    "?? ? ?? ?? ?? ?? .D ?? ??",
-    "?? ? ?? ?? ?? ?? .D ?? ??"
+    ".A ?",
+    ".B ?",
+    ".C ? ?",
+    ".D",
+    ".D"
   ],
   [
     "1934",
@@ -17644,7 +17644,7 @@
     "Write an Essay on Israel Palestine Issue of 75 words.",
     "..",
     "",
-    "?? ?? ?? ??",
+    "",
     "",
     ".."
   ],
@@ -17804,11 +17804,11 @@
   [
     "2074",
     "You have seen. P",
-    "?? ? ?? age 95 of 98",
-    "?? .B ? ??",
-    "?? .C ? ??",
-    "?? ? ?? ?? ?? ?? .D ?? ??",
-    "?? ? ?? ?? ?? ?? .D ?? ??"
+    "age 95 of 98",
+    ".B ?",
+    ".C ?",
+    ".D",
+    ".D"
   ],
   [
     "2075",

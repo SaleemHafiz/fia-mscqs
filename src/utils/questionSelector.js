@@ -1,29 +1,39 @@
-export function getToday() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export function getDefaultProgress() {
+  return {
+    solvedList: [],
+    wrongList: [],
+    permanentWrong: [],
+    streak: 0,
+    highestScore: 0,
+    highestScoreDate: null,
+    sessionCorrect: 0,
+    sessionWrong: 0,
+    lastCorrect: 0,
+    lastWrong: 0,
+    lastDate: null,
+  };
 }
 
 export function getSolvedSet(progress) {
-  const set = new Set();
-  for (const q of progress.wrongList) set.add(q);
-  for (const rl of progress.rightLists) {
-    for (const q of rl.ids) set.add(q);
-  }
-  return set;
+  return new Set(progress.solvedList);
 }
 
 export function nextQuestion(totalQuestions, progress) {
   const solved = getSolvedSet(progress);
 
+  // Unsolved questions (never answered correctly)
   for (let q = 1; q <= totalQuestions; q++) {
     if (!solved.has(q)) return q;
   }
 
-  if (progress.wrongList.length > 0) return progress.wrongList[0];
+  // Permanent wrong (all-time wrong that hasn't been correctly solved yet)
+  for (const q of progress.permanentWrong) {
+    if (!solved.has(q)) return q;
+  }
 
-  const sorted = [...progress.rightLists].sort((a, b) => new Date(a.date) - new Date(b.date));
-  for (const rl of sorted) {
-    if (rl.ids.length > 0) return rl.ids[0];
+  // Regular wrong list
+  for (const q of progress.wrongList) {
+    if (!solved.has(q)) return q;
   }
 
   return null;
@@ -34,31 +44,44 @@ export function recordAnswer(progress, qNum, isCorrect) {
     const idx = arr.indexOf(val);
     if (idx !== -1) arr.splice(idx, 1);
   };
-  const removeFromRightLists = (lists, val) => {
-    for (const rl of lists) {
-      const idx = rl.ids.indexOf(val);
-      if (idx !== -1) { rl.ids.splice(idx, 1); break; }
-    }
-  };
 
+  // Remove from all lists first
   removeFromAll(progress.wrongList, qNum);
-  removeFromRightLists(progress.rightLists, qNum);
+  removeFromAll(progress.permanentWrong, qNum);
 
   if (isCorrect) {
-    const today = getToday();
-    let list = progress.rightLists.find(r => r.date === today);
-    if (!list) {
-      list = { date: today, ids: [] };
-      progress.rightLists.unshift(list);
-      if (progress.rightLists.length > 3) {
-        progress.rightLists.length = 3;
-      }
+    progress.solvedList.push(qNum);
+    progress.streak++;
+    progress.sessionCorrect++;
+    if (progress.streak > progress.highestScore) {
+      progress.highestScore = progress.streak;
+      progress.highestScoreDate = new Date().toISOString();
     }
-    list.ids.push(qNum);
   } else {
     progress.wrongList.push(qNum);
+    progress.permanentWrong.push(qNum);
+    progress.streak = 0;
+    progress.sessionWrong++;
   }
 
+  return progress;
+}
+
+export function endSession(progress) {
+  progress.lastCorrect = progress.sessionCorrect;
+  progress.lastWrong = progress.sessionWrong;
+  progress.lastDate = new Date().toISOString();
+  return progress;
+}
+
+export function startSession(progress) {
+  progress.sessionCorrect = 0;
+  progress.sessionWrong = 0;
+  return progress;
+}
+
+export function resetWrongList(progress) {
+  progress.wrongList = [];
   return progress;
 }
 
@@ -66,7 +89,43 @@ export function getStats(progress, totalQuestions) {
   const solved = getSolvedSet(progress);
   const totalSolved = solved.size;
   const wrongCount = progress.wrongList.length;
-  const rightCount = totalSolved - wrongCount;
+  const permanentCount = progress.permanentWrong.length;
   const remaining = totalQuestions - totalSolved;
-  return { totalSolved, rightCount, wrongCount, remaining };
+
+  let highestScoreTime = null;
+  if (progress.highestScoreDate) {
+    const diff = Date.now() - new Date(progress.highestScoreDate).getTime();
+    const hours = Math.floor(diff / 3600000);
+    const days = Math.floor(hours / 24);
+    if (days > 0) highestScoreTime = `${days} day${days > 1 ? 's' : ''} ago`;
+    else if (hours > 0) highestScoreTime = `${hours} hour${hours > 1 ? 's' : ''} ago`;
+    else highestScoreTime = 'Less than an hour ago';
+  }
+
+  let lastSessionTime = null;
+  if (progress.lastDate) {
+    const diff = Date.now() - new Date(progress.lastDate).getTime();
+    const hours = Math.floor(diff / 3600000);
+    const days = Math.floor(hours / 24);
+    if (days > 0) lastSessionTime = `${days} day${days > 1 ? 's' : ''} ago`;
+    else if (hours > 0) lastSessionTime = `${hours} hour${hours > 1 ? 's' : ''} ago`;
+    else lastSessionTime = 'Less than an hour ago';
+  }
+
+  return {
+    totalSolved,
+    wrongCount,
+    permanentCount,
+    remaining,
+    streak: progress.streak,
+    highestScore: progress.highestScore,
+    highestScoreDate: progress.highestScoreDate,
+    highestScoreTime,
+    sessionCorrect: progress.sessionCorrect,
+    sessionWrong: progress.sessionWrong,
+    lastCorrect: progress.lastCorrect,
+    lastWrong: progress.lastWrong,
+    lastDate: progress.lastDate,
+    lastSessionTime,
+  };
 }
