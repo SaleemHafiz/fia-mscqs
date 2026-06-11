@@ -1,8 +1,8 @@
 [
   { "id": "pakstudies", "name": "Pak Studies", "file": "pakstudies.json", "count": 2145 },
-  { "id": "english", "name": "English", "file": "english.json", "count": 2078 },
-  { "id": "gk", "name": "GK", "file": "gk.json", "count": 1200 },
+  { "id": "english", "name": "English", "file": "english.json", "count": 2004 },
+  { "id": "gk", "name": "GK", "file": "gk.json", "count": 1147 },
   { "id": "computer", "name": "Computer", "file": "computer.json", "count": 1030 },
-  { "id": "islamiyat", "name": "Islamiyat", "file": "islamiyat.json", "count": 720 },
-  { "id": "mathiq", "name": "Math/IQ", "file": "mathiq.json", "count": 529 }
+  { "id": "islamiyat", "name": "Islamiyat", "file": "islamiyat.json", "count": 677 },
+  { "id": "mathiq", "name": "Math/IQ", "file": "mathiq.json", "count": 504 }
 ]
