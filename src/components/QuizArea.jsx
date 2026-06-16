@@ -15,6 +15,9 @@ export default function QuizArea({
   answered,
   onAnswer,
   onNext,
+  streak,
+  sessionCorrect,
+  sessionWrong,
 }) {
   const timerRef = useRef(null);
   const [countdown, setCountdown] = useState(null);
@@ -91,6 +94,16 @@ export default function QuizArea({
     <div className="quiz-card">
       <div className="quiz-header">
         <span>Question {currentQ} / {totalQuestions}</span>
+        <div className="quiz-header-stats">
+          {streak > 0 && (
+            <span className="streak-dot" title="Current streak">
+              <span className="streak-dot-indicator" />
+              {streak}
+            </span>
+          )}
+          <span className="session-stat session-stat--right" title="Correct this session">&#10003;{sessionCorrect}</span>
+          <span className="session-stat session-stat--wrong" title="Wrong this session">&#10007;{sessionWrong}</span>
+        </div>
       </div>
 
       <div className="quiz-question" onClick={() => openSearch(currentData[1])} title="Search on Google">

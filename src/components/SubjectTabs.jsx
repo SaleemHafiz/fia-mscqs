@@ -1,8 +1,8 @@
 import { useRef, useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faTrophy } from '@fortawesome/free-solid-svg-icons';
+import { faTrophy, faForward, faTrash } from '@fortawesome/free-solid-svg-icons';
 
-export default function SubjectTabs({ subjects, activeId, onSelect, streaks }) {
+export default function SubjectTabs({ subjects, activeId, onSelect, streaks, goToTarget, onGoToQuestion, onResetProgress }) {
   const scrollRef = useRef(null);
 
   useEffect(() => {
@@ -42,6 +42,16 @@ export default function SubjectTabs({ subjects, activeId, onSelect, streaks }) {
               )}
             </div>
           ))}
+        </div>
+        <div className="header-actions">
+          {goToTarget && (
+            <button className="header-btn" title={`Go to Q${goToTarget}`} onClick={() => onGoToQuestion(goToTarget)}>
+              <FontAwesomeIcon icon={faForward} />
+            </button>
+          )}
+          <button className="header-btn" title="Reset this subject" onClick={onResetProgress}>
+            <FontAwesomeIcon icon={faTrash} />
+          </button>
         </div>
       </div>
     </div>

@@ -1,12 +1,11 @@
+import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faTimes,
   faTrash,
-  faTrophy,
-  faExclamationTriangle,
-  faArrowRight,
   faUndo,
   faBroom,
+  faChevronDown,
 } from '@fortawesome/free-solid-svg-icons';
 
 export default function Sidebar({
@@ -22,6 +21,10 @@ export default function Sidebar({
   onStartWrongQuiz,
   onClose,
 }) {
+  const [selectOpen, setSelectOpen] = useState(false);
+
+  const active = subjects.find((s) => s.id === activeId);
+
   return (
     <>
       <div className="sidebar-overlay" onClick={onClose} />
@@ -30,27 +33,27 @@ export default function Sidebar({
           <FontAwesomeIcon icon={faTimes} />
         </button>
 
-        <div>
-          <h2>Quiz App</h2>
-          <p style={{ color: 'var(--text-muted)', fontSize: 13 }}>
-            Offline MCQ Practice
-          </p>
-        </div>
-
         <div className="sidebar-section">
-          <label className="sidebar-select-label" htmlFor="subject-select">Subject</label>
-          <select
-            id="subject-select"
-            className="sidebar-select"
-            value={activeId}
-            onChange={(e) => { onSelectSubject(e.target.value); onClose(); }}
-          >
-            {subjects.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.name} ({s.count})
-              </option>
-            ))}
-          </select>
+          <div className="custom-select">
+            <button className="custom-select-trigger" onClick={() => setSelectOpen((o) => !o)}>
+              <span className="custom-select-trigger-name">{active?.name}</span>
+              <FontAwesomeIcon icon={faChevronDown} className="custom-select-arrow" />
+            </button>
+            {selectOpen && (
+              <div className="custom-select-dropdown">
+                {subjects.map((s) => (
+                  <div
+                    key={s.id}
+                    className={`custom-select-opt${s.id === activeId ? ' custom-select-opt--active' : ''}`}
+                    onClick={() => { setSelectOpen(false); onSelectSubject(s.id); onClose(); }}
+                  >
+                    <span className="custom-select-opt-name">{s.name}</span>
+                    <span className="custom-select-opt-count">{s.count}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         {stats && !wrongQuizMode && (

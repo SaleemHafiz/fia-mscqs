@@ -262,7 +262,7 @@
   ],
   [
     "30",
-    ". I have always liked your positive attitude; it has affected our working relations",
+    ". I have always liked your positive attitude; it has _____ affected our working relations",
     "Favorably",
     "Candidly",
     "Woefully",
@@ -406,7 +406,7 @@
   ],
   [
     "46",
-    "with nervous pets ,the vets office",
+    "____ with nervous pets ,the vets office",
     "Crowded",
     "Crowd",
     "Crowing",
@@ -564,7 +564,7 @@
     "An",
     "The",
     "None of the above",
-    "A"
+    "The"
   ],
   [
     "64",
@@ -681,7 +681,7 @@
     "An",
     "The",
     "None of the above",
-    "A"
+    "None of the above"
   ],
   [
     "77",
@@ -780,7 +780,7 @@
     "An",
     "The",
     "None of the above",
-    "The"
+    "A"
   ],
   [
     "88",
@@ -811,12 +811,12 @@
   ],
   [
     "91",
-    "prime minister will decide the matter.",
+    "____ prime minister will decide the matter.",
     "A",
     "An",
     "The",
     "None of the above",
-    "A"
+    "The"
   ],
   [
     "92",
@@ -838,12 +838,12 @@
   ],
   [
     "94",
-    "winters are generally very cold here.",
+    "__ winters are generally very cold here.",
     "A",
     "An",
     "The",
     "None of the above",
-    "A"
+    "None of the above"
   ],
   [
     "95",
@@ -865,12 +865,12 @@
   ],
   [
     "97",
-    "dolphin is a very intelligent animal.",
+    "__ dolphin is a very intelligent animal.",
     "A",
     "The",
     "An",
     "No article",
-    "The"
+    "A"
   ],
   [
     "98",

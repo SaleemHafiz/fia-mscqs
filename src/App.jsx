@@ -13,7 +13,11 @@ const Sidebar = lazy(() => import('./components/Sidebar'));
 const dataModules = import.meta.glob('./data/*.json', { eager: false });
 
 export default function App() {
-  const [activeSubject, setActiveSubject] = useState(subjectIndex[0]?.id ?? null);
+  const [activeSubject, setActiveSubject] = useState(() => {
+    const saved = localStorage.getItem('activeSubject');
+    if (saved && subjectIndex.some(s => s.id === saved)) return saved;
+    return subjectIndex[0]?.id ?? null;
+  });
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [questions, setQuestions] = useState(null);
   const [dataLoading, setDataLoading] = useState(false);
@@ -115,6 +119,7 @@ export default function App() {
     }
     setWrongQuizMode(false);
     setActiveSubject(id);
+    localStorage.setItem('activeSubject', id);
     setCurrentQ(null);
     setQuizAnswered(null);
     setSidebarOpen(false);
@@ -130,6 +135,11 @@ export default function App() {
   const handleExitWrongQuiz = useCallback(() => {
     setWrongQuizMode(false);
     setCurrentQ(null);
+    setQuizAnswered(null);
+  }, []);
+
+  const handleGoToQuestion = useCallback((q) => {
+    setCurrentQ(q);
     setQuizAnswered(null);
   }, []);
 
@@ -158,6 +168,10 @@ export default function App() {
     }
   }, [clearAll, reloadStreaks, totalQuestions]);
 
+  const goToTarget = (progressData.highestScore > 0 && progressData.highestScore < totalQuestions)
+    ? progressData.highestScore + 1
+    : null;
+
   const isLoading = progressLoading || dataLoading;
 
   if (wrongQuizMode) {
@@ -172,6 +186,9 @@ export default function App() {
           activeId={activeSubject}
           onSelect={handleSelectSubject}
           streaks={streaks}
+          goToTarget={goToTarget}
+          onGoToQuestion={handleGoToQuestion}
+          onResetProgress={handleResetProgress}
         />
 
         <div className="main">
@@ -193,8 +210,29 @@ export default function App() {
               answered={quizAnswered}
               onAnswer={handleAnswer}
               onNext={handleNext}
+              streak={progressData.streak}
+              sessionCorrect={progressData.sessionCorrect}
+              sessionWrong={progressData.sessionWrong}
             />
           )}
+
+          {sidebarOpen && (
+          <Suspense fallback={null}>
+            <Sidebar
+              subjects={subjectIndex}
+              activeId={activeSubject}
+              stats={stats}
+              wrongQuizMode={wrongQuizMode}
+              onSelectSubject={handleSelectSubject}
+              onResetProgress={handleResetProgress}
+              onClearWrongList={clearWrongList}
+              onClearAll={handleClearAll}
+              clearing={clearing}
+              onStartWrongQuiz={handleStartWrongQuiz}
+              onClose={() => setSidebarOpen(false)}
+            />
+          </Suspense>
+        )}
         </div>
 
         {sidebarOpen && (
@@ -229,6 +267,9 @@ export default function App() {
           activeId={activeSubject}
           onSelect={handleSelectSubject}
           streaks={streaks}
+          goToTarget={goToTarget}
+          onGoToQuestion={handleGoToQuestion}
+          onResetProgress={handleResetProgress}
         />
 
         <div className="main">
@@ -245,34 +286,37 @@ export default function App() {
             <p>Could not load question data for this subject.</p>
           </div>
         ) : (
-          <QuizArea
-            currentQ={currentQ}
-            totalQuestions={totalQuestions}
-            currentData={currentData}
-            answered={quizAnswered}
-            onAnswer={handleAnswer}
-            onNext={handleNext}
-          />
-        )}
-      </div>
+            <QuizArea
+              currentQ={currentQ}
+              totalQuestions={totalQuestions}
+              currentData={currentData}
+              answered={quizAnswered}
+              onAnswer={handleAnswer}
+              onNext={handleNext}
+              streak={progressData.streak}
+              sessionCorrect={progressData.sessionCorrect}
+              sessionWrong={progressData.sessionWrong}
+            />
+          )}
+        </div>
 
-      {sidebarOpen && (
-        <Suspense fallback={null}>
-          <Sidebar
-            subjects={subjectIndex}
-            activeId={activeSubject}
-            stats={stats}
-            wrongQuizMode={wrongQuizMode}
-            onSelectSubject={handleSelectSubject}
-            onResetProgress={handleResetProgress}
-            onClearWrongList={clearWrongList}
-            onClearAll={handleClearAll}
-            clearing={clearing}
-            onStartWrongQuiz={handleStartWrongQuiz}
-            onClose={() => setSidebarOpen(false)}
-          />
-        </Suspense>
-      )}
+        {sidebarOpen && (
+          <Suspense fallback={null}>
+            <Sidebar
+              subjects={subjectIndex}
+              activeId={activeSubject}
+              stats={stats}
+              wrongQuizMode={wrongQuizMode}
+              onSelectSubject={handleSelectSubject}
+              onResetProgress={handleResetProgress}
+              onClearWrongList={clearWrongList}
+              onClearAll={handleClearAll}
+              clearing={clearing}
+              onStartWrongQuiz={handleStartWrongQuiz}
+              onClose={() => setSidebarOpen(false)}
+            />
+          </Suspense>
+        )}
     </div>
   );
 }

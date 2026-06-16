@@ -20,19 +20,15 @@ export function getSolvedSet(progress) {
 
 export function nextQuestion(totalQuestions, progress) {
   const solved = getSolvedSet(progress);
+  const wrongSet = new Set(progress.wrongList);
 
-  // Unsolved questions (never answered correctly)
+  // Unsolved questions NOT in wrong list (fresh questions)
   for (let q = 1; q <= totalQuestions; q++) {
-    if (!solved.has(q)) return q;
+    if (!solved.has(q) && !wrongSet.has(q)) return q;
   }
 
-  // Permanent wrong (all-time wrong that hasn't been correctly solved yet)
-  for (const q of progress.permanentWrong) {
-    if (!solved.has(q)) return q;
-  }
-
-  // Regular wrong list
-  for (const q of progress.wrongList) {
+  // Unsolved questions IN wrong list (questions to review)
+  for (let q = 1; q <= totalQuestions; q++) {
     if (!solved.has(q)) return q;
   }
 
